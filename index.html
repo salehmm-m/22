@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین حساب اقلام مورد نیاز استخر</title>
+
+  <style>
+    body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        select, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .hidden {
+            display: none;
+        }
+        .pool-volume-result, .equipment-details {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #007BFF;
+            text-align: center;
+        }
+        .equipment-details {
+            color: #28a745;
+            text-align: right;
+            border-top: 1px dashed #ccc;
+            padding-top: 10px;
+            margin-top: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #f0f8ff;
+            margin-bottom: 5px;
+            padding: 8px;
+            border-radius: 4px;
+        }
+  </style>
+
+  
+</head>
+<body>
+  <div class="container">
+    <h1>ماشین حساب اقلام مورد نیاز استخر</h1>
+    <p>لطفاً نوع استخر مورد نظر خود را انتخاب کرده و اطلاعات لازم را وارد کنید تا لیست تجهیزات مورد نیاز شما نمایش داده شود.</p>
+
+    <div class="section">
+        <label for="poolType">نوع استخر را انتخاب کنید:</label>
+        <select id="poolType" onchange="showPoolOptions()">
+            <option value="">انتخاب کنید...</option>
+            <option value="hot">استخر آب گرم</option>
+            <option value="cold">استخر آب سرد</option>
+        </select>
+    </div>
+
+    <div id="coldPoolOptions" class="section hidden">
+        <label for="coldPoolSubType">نوع استخر آب سرد را انتخاب کنید:</label>
+        <select id="coldPoolSubType" onchange="showEquipment()">
+            <option value="">انتخاب کنید...</option>
+            <option value="farming">استخر کشاورزی</option>
+            <option value="recreational">استخر تفریحی</option>
+        </select>
+    </div>
+
+    <div id="hotPoolEquipment" class="section hidden">
+        <h2>تجهیزات مورد نیاز برای استخر آب گرم</h2>
+        <p>لطفاً متراژ و عمق استخر خود را وارد کنید:</p>
+        <label for="hotPoolArea">متراژ (متر مربع):</label>
+        <input type="number" id="hotPoolArea" placeholder="مثلاً 50" oninput="calculateAndShowDetails()">
+        <label for="hotPoolDepth">عمق تقریبی (متر):</label>
+        <input type="number" id="hotPoolDepth" placeholder="مثلاً 1.5" oninput="calculateAndShowDetails()">
+        <h3>لیست تجهیزات:</h3>
+        <ul>
+            <li>پمپ تصفیه قوی</li>
+            <li>سیستم فیلتراسیون شنی یا کارتریجی</li>
+            <li>گرمکن آب استخر (هیتر)</li>
+            <li>کلرزن خطی یا سیستم اتوماتیک ضدعفونی</li>
+            <li>تجهیزات روشنایی ضد آب</li>
+            <li>مواد شیمیایی مورد نیاز (کلر، تنظیم‌کننده pH)</li>
+            <li>دماسنج استخر</li>
+            <li>پوشش استخر برای حفظ دما</li>
+        </ul>
+        <p class="pool-volume-result" id="hotPoolVolumeResult"></p>
+        <div class="equipment-details" id="hotPoolDetails"></div>
+    </div>
+
+    <div id="farmingPoolEquipment" class="section hidden">
+        <h2>تجهیزات مورد نیاز برای استخر کشاورزی</h2>
+        <p>لطفاً ابعاد استخر خود را وارد کنید:</p>
+        <label for="farmingLength">طول (متر):</label>
+        <input type="number" id="farmingLength" placeholder="مثلاً 20" oninput="calculateAndShowDetails()">
+        <label for="farmingWidth">عرض (متر):</label>
+        <input type="number" id="farmingWidth" placeholder="مثلاً 10" oninput="calculateAndShowDetails()">
+        <label for="farmingDepth">عمق (متر):</label>
+        <input type="number" id="farmingDepth" placeholder="مثلاً 3" oninput="calculateAndShowDetails()">
+        <h3>لیست تجهیزات:</h3>
+        <ul>
+            <li>پمپ آب با ظرفیت بالا</li>
+            <li>سیستم لوله‌کشی و شیرآلات</li>
+            <li>فیلتراسیون ساده (در صورت نیاز)</li>
+            <li>تجهیزات هوازی (هوادهی) برای حفظ اکسیژن آب</li>
+            <li>منبع تغذیه (برق یا پمپ دیزل)</li>
+            <li>سیستم مانیتورینگ سطح آب</li>
+        </ul>
+        <p class="pool-volume-result" id="farmingPoolVolumeResult"></p>
+        <div class="equipment-details" id="farmingPoolDetails"></div>
+    </div>
+
+    <div id="recreationalPoolEquipment" class="section hidden">
+        <h2>تجهیزات مورد نیاز برای استخر تفریحی</h2>
+        <p>لطفاً ابعاد استخر خود را وارد کنید:</p>
+        <label for="recreationalLength">طول (متر):</label>
+        <input type="number" id="recreationalLength" placeholder="مثلاً 10" oninput="calculateAndShowDetails()">
+        <label for="recreationalWidth">عرض (متر):</label>
+        <input type="number" id="recreationalWidth" placeholder="مثلاً 5" oninput="calculateAndShowDetails()">
+        <label for="recreationalDepth">عمق (متر):</label>
+        <input type="number" id="recreationalDepth" placeholder="مثلاً 1.5" oninput="calculateAndShowDetails()">
+        <h3>لیست تجهیزات:</h3>
+        <ul>
+            <li>پمپ و فیلتر تصفیه مناسب</li>
+            <li>کلرزن یا سیستم ضدعفونی UV</li>
+            <li>نردبان استخر</li>
+            <li>روکش استخر</li>
+            <li>جاروی استخر (رباتیک یا دستی)</li>
+            <li>تجهیزات روشنایی زیر آب</li>
+            <li>شن و ماسه فیلتر</li>
+            <li>مواد شیمیایی نگهداری</li>
+        </ul>
+        <p class="pool-volume-result" id="recreationalPoolVolumeResult"></p>
+        <div class="equipment-details" id="recreationalPoolDetails"></div>
+    </div>
+
+    <div id="commonEquipment" class="section">
+        <h2>تجهیزات عمومی و ضروری برای همه انواع استخر</h2>
+        <p>این موارد صرف‌نظر از نوع استخر، معمولاً مورد نیاز هستند:</p>
+        <ul>
+            <li>مجموعه لوله‌کشی و اتصالات</li>
+            <li>شیرآلات کنترلی</li>
+            <li>کفشوی استخر و اسکیمر</li>
+            <li>پوشش ایمنی یا حفاظ استخر</li>
+            <li>دستگاه سنجش کیفیت آب (کیت تست pH و کلر)</li>
+        </ul>
+    </div>
+</div>
+
+  <script>
+    function showPoolOptions() {
+        const poolType = document.getElementById('poolType').value;
+        const coldPoolOptions = document.getElementById('coldPoolOptions');
+        const hotPoolEquipment = document.getElementById('hotPoolEquipment');
+        const farmingPoolEquipment = document.getElementById('farmingPoolEquipment');
+        const recreationalPoolEquipment = document.getElementById('recreationalPoolEquipment');
+
+        // Hide all specific equipment sections first
+        coldPoolOptions.classList.add('hidden');
+        hotPoolEquipment.classList.add('hidden');
+        farmingPoolEquipment.classList.add('hidden');
+        recreationalPoolEquipment.classList.add('hidden');
+        
+        // Clear previous results
+        document.getElementById('hotPoolVolumeResult').innerText = '';
+        document.getElementById('farmingPoolVolumeResult').innerText = '';
+        document.getElementById('recreationalPoolVolumeResult').innerText = '';
+        document.getElementById('hotPoolDetails').innerHTML = '';
+        document.getElementById('farmingPoolDetails').innerHTML = '';
+        document.getElementById('recreationalPoolDetails').innerHTML = '';
+
+        // Reset sub-options
+        document.getElementById('coldPoolSubType').value = '';
+
+        if (poolType === 'hot') {
+            hotPoolEquipment.classList.remove('hidden');
+        } else if (poolType === 'cold') {
+            coldPoolOptions.classList.remove('hidden');
+        }
+    }
+
+    function showEquipment() {
+        const subType = document.getElementById('coldPoolSubType').value;
+        const farmingPoolEquipment = document.getElementById('farmingPoolEquipment');
+        const recreationalPoolEquipment = document.getElementById('recreationalPoolEquipment');
+
+        // Hide both cold pool sub-sections first
+        farmingPoolEquipment.classList.add('hidden');
+        recreationalPoolEquipment.classList.add('hidden');
+        
+        // Clear previous results
+        document.getElementById('farmingPoolVolumeResult').innerText = '';
+        document.getElementById('recreationalPoolVolumeResult').innerText = '';
+        document.getElementById('farmingPoolDetails').innerHTML = '';
+        document.getElementById('recreationalPoolDetails').innerHTML = '';
+
+        if (subType === 'farming') {
+            farmingPoolEquipment.classList.remove('hidden');
+        } else if (subType === 'recreational') {
+            recreationalPoolEquipment.classList.remove('hidden');
+        }
+    }
+
+    function calculateAndShowDetails() {
+        const poolType = document.getElementById('poolType').value;
+        const subType = document.getElementById('coldPoolSubType').value;
+        let volume = 0;
+        let resultElement = null;
+        let detailsElement = null;
+
+        if (poolType === 'hot') {
+            const area = parseFloat(document.getElementById('hotPoolArea').value);
+            const depth = parseFloat(document.getElementById('hotPoolDepth').value);
+            if (!isNaN(area) && !isNaN(depth) && area > 0 && depth > 0) {
+                volume = area * depth;
+            }
+            resultElement = document.getElementById('hotPoolVolumeResult');
+            detailsElement = document.getElementById('hotPoolDetails');
+            generateDetails(volume, detailsElement, 'hot');
+        } else if (poolType === 'cold') {
+            if (subType === 'farming') {
+                const length = parseFloat(document.getElementById('farmingLength').value);
+                const width = parseFloat(document.getElementById('farmingWidth').value);
+                const depth = parseFloat(document.getElementById('farmingDepth').value);
+                if (!isNaN(length) && !isNaN(width) && !isNaN(depth) && length > 0 && width > 0 && depth > 0) {
+                    volume = length * width * depth;
+                }
+                resultElement = document.getElementById('farmingPoolVolumeResult');
+                detailsElement = document.getElementById('farmingPoolDetails');
+                generateDetails(volume, detailsElement, 'farming');
+            } else if (subType === 'recreational') {
+                const length = parseFloat(document.getElementById('recreationalLength').value);
+                const width = parseFloat(document.getElementById('recreationalWidth').value);
+                const depth = parseFloat(document.getElementById('recreationalDepth').value);
+                if (!isNaN(length) && !isNaN(width) && !isNaN(depth) && length > 0 && width > 0 && depth > 0) {
+                    volume = length * width * depth;
+                }
+                resultElement = document.getElementById('recreationalPoolVolumeResult');
+                detailsElement = document.getElementById('recreationalPoolDetails');
+                generateDetails(volume, detailsElement, 'recreational');
+            }
+        }
+
+        if (volume > 0 && resultElement) {
+            resultElement.innerText = `حجم تقریبی استخر شما: ${volume.toFixed(2)} متر مکعب`;
+        } else if (resultElement) {
+            resultElement.innerText = '';
+        }
+    }
+
+    function generateDetails(volume, detailsElement, type) {
+        if (volume <= 0) {
+            detailsElement.innerHTML = '';
+            return;
+        }
+
+        let detailsHTML = '<h4>جزئیات پیشنهادی بر اساس حجم استخر:</h4>';
+        
+        // PUMP and FILTER Logic
+        let pumpHP, filterType, filterSize;
+        if (volume <= 30) {
+            pumpHP = '1 اسب بخار (HP)';
+            filterSize = '300-500 میلی‌متر';
+        } else if (volume <= 60) {
+            pumpHP = '1.5 اسب بخار (HP)';
+            filterSize = '500-700 میلی‌متر';
+        } else if (volume <= 100) {
+            pumpHP = '2 اسب بخار (HP)';
+            filterSize = '700-900 میلی‌متر';
+        } else {
+            pumpHP = '2 اسب بخار (HP) یا بیشتر';
+            filterSize = '900 میلی‌متر یا بزرگتر';
+        }
+        
+        detailsHTML += `<ul>`;
+        detailsHTML += `<li><strong>پمپ تصفیه:</strong> یک عدد پمپ با قدرت **${pumpHP}** پیشنهاد می‌شود.</li>`;
+        detailsHTML += `<li><strong>فیلتر تصفیه:</strong> یک عدد فیلتر شنی یا کارتریجی با قطر **${filterSize}** پیشنهاد می‌شود.</li>`;
+        
+        // HEATER Logic (for hot pools)
+        if (type === 'hot') {
+            let heaterPower = '10-20 کیلووات (KW)';
+            if (volume > 50) {
+                heaterPower = '20-40 کیلووات (KW) یا بیشتر';
+            }
+            detailsHTML += `<li><strong>گرمکن استخر:</strong> گرمکن با قدرت **${heaterPower}** توصیه می‌شود.</li>`;
+        }
+        
+        // AERATION Logic (for farming pools)
+        if (type === 'farming') {
+            let aerator = 'هوادهی ساده (یک عدد)';
+            if (volume > 100) {
+                aerator = 'هوادهی قدرتمندتر (2 یا 3 عدد)';
+            }
+            detailsHTML += `<li><strong>تجهیزات هوادهی:</strong> **${aerator}** برای اکسیژن‌رسانی به آب مورد نیاز است.</li>`;
+        }
+        
+        // LIGHTING and ACCESSORIES Logic (for recreational pools)
+        if (type === 'recreational') {
+            let lights = 'چراغ‌های زیر آبی (2 تا 3 عدد)';
+            if (volume > 50) {
+                lights = 'چراغ‌های زیر آبی (4 تا 6 عدد)';
+            }
+            detailsHTML += `<li><strong>روشنایی استخر:</strong> نصب **${lights}** برای زیبایی و ایمنی توصیه می‌شود.</li>`;
+            detailsHTML += `<li><strong>نردبان استخر:</strong> حداقل یک عدد نردبان با کیفیت.</li>`;
+        }
+        
+        detailsHTML += `</ul>`;
+        detailsElement.innerHTML = detailsHTML;
+    }
+  </script>
+</body>
+</html>
